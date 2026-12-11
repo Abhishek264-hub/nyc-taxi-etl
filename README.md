@@ -23,3 +23,27 @@ A memory-efficient ETL pipeline built with Python, pandas and PyArrow. It proces
 
 ## Tech
 Python, pandas, PyArrow
+
+
+
+
+## SQL Analysis
+
+Cleaned trip data (about 10.5M trips, Jan to Mar 2026) is loaded into a SQLite
+database (`nyc.db`, table `trips`) and analysed with SQL in `sql/nyc.sql`.
+
+Queries cover:
+- Row counts and KPIs
+- Monthly growth (CTE + `LAG`)
+- 7-day moving average (window function)
+- Demand by hour, weekday vs weekend, top pickup zones
+- Top 3 zones per hour (`RANK` + `PARTITION BY`)
+
+### Top 10 pickup zones
+
+| Zone | Trips | Avg fare |
+|---|---|---|
+| Upper East Side South | 457,756 | $13.95 |
+| Upper East Side North | 426,909 | $14.81 |
+| Midtown Center | 426,010 | $18.11 |
+| JFK Airport | 405,296 | $61.81 |
