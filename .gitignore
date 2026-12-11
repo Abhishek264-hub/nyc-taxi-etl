@@ -2,3 +2,11 @@ venv/
 __pycache__/
 *.parquet
 log_file.txt
+venv/
+.venv/
+nyc.db
+*.parquet
+*.csv.1
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
